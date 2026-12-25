@@ -1,0 +1,85 @@
+{
+  "_comment": "Load with Settings or SentinelService::load_rules_file. These are the built-in defaults.",
+  "rules": [
+    {
+      "id": "R001",
+      "name": "Multiple failed logins for one account",
+      "enabled": true,
+      "threshold": 5,
+      "window_seconds": 300,
+      "base_score": 35
+    },
+    {
+      "id": "R002",
+      "name": "Brute-force login from one source",
+      "enabled": true,
+      "threshold": 10,
+      "window_seconds": 120,
+      "base_score": 55
+    },
+    {
+      "id": "R003",
+      "name": "High login frequency",
+      "enabled": true,
+      "threshold": 20,
+      "window_seconds": 600,
+      "base_score": 30
+    },
+    {
+      "id": "R004",
+      "name": "Successful login after repeated failures",
+      "enabled": true,
+      "threshold": 5,
+      "window_seconds": 600,
+      "base_score": 65
+    },
+    {
+      "id": "R005",
+      "name": "Login outside working hours",
+      "enabled": true,
+      "threshold": 1,
+      "window_seconds": 3600,
+      "base_score": 25
+    },
+    {
+      "id": "R006",
+      "name": "Activity from a listed IP address",
+      "enabled": true,
+      "threshold": 1,
+      "window_seconds": 3600,
+      "base_score": 45
+    },
+    {
+      "id": "R007",
+      "name": "Repeated access-denied events",
+      "enabled": true,
+      "threshold": 8,
+      "window_seconds": 300,
+      "base_score": 35
+    },
+    {
+      "id": "R008",
+      "name": "Unusual connection frequency",
+      "enabled": true,
+      "threshold": 50,
+      "window_seconds": 60,
+      "base_score": 35
+    },
+    {
+      "id": "R009",
+      "name": "Suspicious process command line",
+      "enabled": true,
+      "threshold": 1,
+      "window_seconds": 300,
+      "base_score": 55
+    },
+    {
+      "id": "R010",
+      "name": "Known malicious domain or file hash",
+      "enabled": true,
+      "threshold": 1,
+      "window_seconds": 3600,
+      "base_score": 55
+    }
+  ]
+}

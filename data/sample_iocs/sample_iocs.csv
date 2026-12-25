@@ -1,0 +1,7 @@
+# SAMPLE DATA ONLY - documentation address ranges and reserved .test names. Not real intelligence.
+type,value,reputation,confidence,source,expires,description
+ipv4,203.0.113.50,malicious,80,sample-feed,,Example password-guessing host
+ipv4,198.51.100.23,suspicious,60,sample-feed,,Example suspicious source
+ipv6,2001:db8::bad,malicious,70,sample-feed,,Example IPv6 indicator
+domain,invalid-example.test,malicious,70,sample-feed,,Example command-and-control domain
+sha256,0000000000000000000000000000000000000000000000000000000000000000,suspicious,30,sample-feed,,Placeholder hash

@@ -1,0 +1,17 @@
+# SAMPLE DATA - fabricated log lines using documentation address ranges.
+2026-12-18T11:00:01+05:30 sample-host sshd[1201]: Failed password for invalid user oracle from 198.51.100.77 port 4001 ssh2
+2026-12-18T11:00:02+05:30 sample-host sshd[1201]: Failed password for invalid user oracle from 198.51.100.77 port 4002 ssh2
+2026-12-18T11:00:03+05:30 sample-host sshd[1201]: Failed password for invalid user oracle from 198.51.100.77 port 4003 ssh2
+2026-12-18T11:00:04+05:30 sample-host sshd[1201]: Failed password for invalid user oracle from 198.51.100.77 port 4004 ssh2
+2026-12-18T11:00:05+05:30 sample-host sshd[1201]: Failed password for invalid user oracle from 198.51.100.77 port 4005 ssh2
+2026-12-18T11:00:06+05:30 sample-host sshd[1201]: Failed password for invalid user oracle from 198.51.100.77 port 4006 ssh2
+2026-12-18T11:00:07+05:30 sample-host sshd[1201]: Failed password for invalid user oracle from 198.51.100.77 port 4007 ssh2
+2026-12-18T11:00:08+05:30 sample-host sshd[1201]: Failed password for invalid user oracle from 198.51.100.77 port 4008 ssh2
+2026-12-18T11:00:09+05:30 sample-host sshd[1201]: Failed password for invalid user oracle from 198.51.100.77 port 4009 ssh2
+2026-12-18T11:00:10+05:30 sample-host sshd[1201]: Failed password for invalid user oracle from 198.51.100.77 port 4010 ssh2
+2026-12-18T11:00:11+05:30 sample-host sshd[1201]: Failed password for invalid user oracle from 198.51.100.77 port 4011 ssh2
+2026-12-18T11:00:12+05:30 sample-host sshd[1201]: Failed password for invalid user oracle from 198.51.100.77 port 4012 ssh2
+2026-12-18T11:00:30+05:30 sample-host sshd[1201]: Accepted password for oracle from 198.51.100.77 port 4099 ssh2
+2026-12-18T11:01:00+05:30 sample-host sudo:   oracle : TTY=pts/0 ; PWD=/tmp ; USER=root ; COMMAND=/bin/cat /etc/shadow
+2026-12-18T11:01:30+05:30 sample-host kernel: [UFW BLOCK] IN=eth0 SRC=192.0.2.66 DST=10.0.0.5 PROTO=TCP SPT=5555 DPT=23 
+2026-12-18T11:02:00+05:30 sample-host dnsmasq[90]: query[A] c2.invalid-example.test from 10.0.0.15

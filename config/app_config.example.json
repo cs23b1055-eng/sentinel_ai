@@ -1,0 +1,12 @@
+{
+  "_comment": "Reference only: settings are edited in the application and stored in the database.",
+  "work_start_hour": 7,
+  "work_end_hour": 20,
+  "retention_days": 90,
+  "notify_min": "High",
+  "notifications": true,
+  "ai_provider": "offline",
+  "ai_endpoint": "",
+  "ai_model": "",
+  "ai_allow_external": false
+}

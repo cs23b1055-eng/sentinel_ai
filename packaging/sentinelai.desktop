@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=SentinelAI
+Comment=Security monitoring and investigation
+Exec=sentinel
+Categories=System;Security;
+Terminal=false

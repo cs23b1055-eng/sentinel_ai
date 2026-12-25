@@ -1,0 +1,15 @@
+QWidget { background: #0f1722; color: #dbe4ee; font-size: 13px; }
+QLabel#brand { font-size: 22px; font-weight: bold; color: #27c4c4; padding: 6px; }
+QLabel#card { background: #172234; border: 1px solid #24344d; border-radius: 8px; padding: 10px; }
+QListWidget#nav { background: #131d2b; border: none; border-radius: 8px; }
+QListWidget#nav::item { padding: 9px 10px; border-radius: 6px; }
+QListWidget#nav::item:selected { background: #1f4e79; color: white; }
+QPushButton { background: #1d2c44; border: 1px solid #2d4263; border-radius: 6px; padding: 6px 12px; }
+QPushButton:hover { background: #27405f; }
+QPushButton:disabled { color: #66768c; }
+QLineEdit, QPlainTextEdit, QTextEdit, QComboBox, QSpinBox { background: #131d2b; border: 1px solid #2d4263; border-radius: 4px; padding: 4px; }
+QTableView { background: #111b29; alternate-background-color: #152133; border: 1px solid #24344d; selection-background-color: #1f4e79; selection-color: white; }
+QHeaderView::section { background: #1a283e; border: none; padding: 6px; font-weight: bold; }
+QTabBar::tab { background: #172234; padding: 7px 14px; }
+QTabBar::tab:selected { background: #1f4e79; }
+QToolTip { background: #172234; color: #dbe4ee; border: 1px solid #2d4263; }

@@ -1,0 +1,27 @@
+{
+  "version": 6,
+  "configurePresets": [
+    { "name": "default", "binaryDir": "${sourceDir}/build/default",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" } },
+    { "name": "local", "inherits": "default", "binaryDir": "${sourceDir}/build/local",
+      "cacheVariables": {
+        "CMAKE_PREFIX_PATH": "${sourceDir}/.deps/sysroot/usr",
+        "CMAKE_CXX_FLAGS": "-isystem ${sourceDir}/.deps/sysroot/usr/include/x86_64-linux-gnu" } },
+    { "name": "encrypted", "inherits": "local", "binaryDir": "${sourceDir}/build/encrypted",
+      "cacheVariables": { "SENTINEL_SQLCIPHER": "ON" } },
+    { "name": "asan", "inherits": "local", "binaryDir": "${sourceDir}/build/asan",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug", "SENTINEL_SANITIZE": "ON" } }
+  ],
+  "buildPresets": [
+    { "name": "default", "configurePreset": "default" },
+    { "name": "local", "configurePreset": "local" },
+    { "name": "encrypted", "configurePreset": "encrypted" },
+    { "name": "asan", "configurePreset": "asan" }
+  ],
+  "testPresets": [
+    { "name": "default", "configurePreset": "default", "output": { "outputOnFailure": true } },
+    { "name": "local", "configurePreset": "local", "output": { "outputOnFailure": true } },
+    { "name": "encrypted", "configurePreset": "encrypted", "output": { "outputOnFailure": true } },
+    { "name": "asan", "configurePreset": "asan", "output": { "outputOnFailure": true } }
+  ]
+}

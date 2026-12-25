@@ -1,0 +1,152 @@
+SENTINELAI - HOW TO RUN
+=======================
+Tested on Ubuntu 24.04. All commands are typed in a terminal, inside the project folder:
+
+    cd /path/to/sentinel_AI
+
+
+1. BUILD (only the first time, or after changing code)
+------------------------------------------------------
+Option A - without sudo (the Qt 6 libraries must already be installed, as on a
+normal Ubuntu desktop):
+
+    scripts/build/bootstrap_deps.sh
+    cmake --preset local
+    cmake --build --preset local -j4
+
+Option B - with sudo:
+
+    sudo apt install build-essential cmake qt6-base-dev libsqlite3-dev libssl-dev \
+      nlohmann-json3-dev libspdlog-dev libfmt-dev libgtest-dev
+    cmake --preset default
+    cmake --build --preset default -j4
+
+With option B, replace "local" with "default" in every path below.
+
+
+2. START THE APPLICATION
+------------------------
+    ./build/local/sentinel
+
+The first time, it asks you to create the administrator (password: 10+ characters).
+There is no default password. Data is kept in ~/.local/share/SentinelAI/sentinel.db
+
+To experiment without touching that data:
+
+    ./build/local/sentinel --db /tmp/demo.db
+
+
+3. DEMO IN FIVE MINUTES
+-----------------------
+ 1. Threat Intelligence > Import CSV > data/sample_iocs/sample_iocs.csv
+ 2. Live Monitoring > Generate test data > mixed
+ 3. Dashboard: see counts, charts and recent alerts.
+ 4. Alerts: click an alert, then "Create incident from selection".
+    Do this for alerts from two or three different sources.
+ 5. Incidents: change status, add a note, look at the timeline.
+ 6. Alerts > "Investigate in AI Assistant" > Analyse
+ 7. Threat Detection > "Decision tree of my triage" and "Cluster sources"
+ 8. Anomaly detection: Live Monitoring > generate "baseline";
+    Threat Detection > Train; generate "portscan"; Run anomaly detection.
+ 9. Reports > Export PDF.
+
+Generated events are marked [synthetic]. They are not real attacks.
+
+
+4. MONITOR YOUR OWN LOGS (only logs you are allowed to read)
+------------------------------------------------------------
+In the app: Settings > Log sources > "Add log file" (for example /var/log/auth.log)
+or "Add systemd journal". New lines appear automatically.
+Reading /var/log/auth.log needs your user to be in the "adm" group (check with: id).
+
+One-off import of a file: Live Monitoring > Import log file.
+
+
+5. AI ASSISTANT WITH A LOCAL MODEL (optional)
+---------------------------------------------
+Terminal 1 (first run downloads about 1.1 GB and takes several minutes):
+
+    scripts/run_local_ai.sh
+
+Terminal 2: start the app, then in Settings:
+    AI provider : openai
+    AI endpoint : http://127.0.0.1:8642/v1/chat/completions
+    (leave the model empty, press "Save settings")
+
+An answer takes roughly 30 to 90 seconds on a CPU. This small model often gets
+details wrong: treat its text as a suggestion and check it against the events.
+Without any model, the assistant shows a rule-based explanation.
+
+Cloud alternative: AI provider "anthropic", tick the consent box, and either save an
+API key in Settings (needs the "libsecret-tools" package) or set it before starting:
+    export SENTINEL_AI_API_KEY=your-key
+This sends alert evidence to that service and costs money. It has not been tested
+against the real service.
+
+
+6. COMMAND LINE (no window)
+---------------------------
+    ./build/local/sentinel-cli --help
+    ./build/local/sentinel-cli --db soc.db init
+    ./build/local/sentinel-cli --db soc.db simulate mixed 200
+    ./build/local/sentinel-cli --db soc.db alerts
+    ./build/local/sentinel-cli --db soc.db explain ALERT_ID
+    ./build/local/sentinel-cli --db soc.db add-collector file /var/log/auth.log
+    ./build/local/sentinel-cli --db soc.db monitor        (Ctrl+C to stop)
+    ./build/local/sentinel-cli --db soc.db report report.html
+    ./build/local/sentinel-cli --db soc.db verify
+
+
+7. RUN THE TESTS
+----------------
+    ctest --preset local                    (all tests)
+
+With memory and undefined-behaviour checks:
+    cmake --preset asan && cmake --build --preset asan -j4 && ctest --preset asan
+
+Test the AI path against the local model (start step 5 first):
+    SENTINEL_LLM_ENDPOINT=http://127.0.0.1:8642/v1/chat/completions \
+    QT_QPA_PLATFORM=offscreen ./build/local/tests/sentinel_ui_tests \
+    --gtest_filter='Ui.RealLocalModel*'
+
+
+8. ENCRYPTED DATABASE (optional)
+--------------------------------
+Needs SQLCipher (included by bootstrap_deps.sh; with sudo: libsqlcipher-dev).
+
+    cmake --preset encrypted && cmake --build --preset encrypted -j4
+    read -rs SENTINEL_DB_KEY && export SENTINEL_DB_KEY     (type a 10+ character key)
+    ./build/encrypted/sentinel --db ~/sentinel-encrypted.db
+
+If you lose the key, the data cannot be recovered. This creates a new encrypted
+database; it does not convert an existing unencrypted one.
+
+
+9. INSTALL AS A PACKAGE (optional, needs sudo)
+----------------------------------------------
+    cd build/local && cpack
+    sudo apt install ./sentinelai-0.1.0-Linux.deb
+    sentinel
+Remove it with:  sudo apt remove sentinelai
+
+
+INSTALL FOR YOUR USER ONLY (no sudo)
+    cmake --install build/local --prefix "$HOME/.local"
+    sed -i "s|^Exec=.*|Exec=$HOME/.local/bin/sentinel|" ~/.local/share/applications/sentinelai.desktop
+Then search "SentinelAI" in the applications menu. Run this again after rebuilding.
+To remove it:
+    rm ~/.local/bin/sentinel ~/.local/bin/sentinel-cli ~/.local/share/applications/sentinelai.desktop
+    rm -r ~/.local/share/sentinelai ~/.local/share/doc/SentinelAI
+
+
+10. PROBLEMS
+------------
+"Could NOT find Qt6"      Run scripts/build/bootstrap_deps.sh, or use option B.
+"cannot open: ... auth.log"   Your user may not read that file (see step 4).
+Forgot the password       Another administrator must create a new account. With only
+                          one account, start over with a new --db file.
+Sign-in refused           Five wrong passwords lock an account for 15 minutes.
+Signed out by itself      The session ends after 30 minutes without input.
+AI "cannot reach"         Start scripts/run_local_ai.sh and check the endpoint.
+
+Windows is NOT supported yet: the program has never been built or run there.
